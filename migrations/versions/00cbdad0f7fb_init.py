@@ -1,8 +1,8 @@
-"""Create user and recipe tables
+"""init
 
-Revision ID: 3818d8ca13aa
+Revision ID: 00cbdad0f7fb
 Revises: 
-Create Date: 2026-03-18 12:27:33.570327
+Create Date: 2026-04-16 17:23:18.125627
 
 """
 from alembic import op
@@ -10,7 +10,7 @@ import sqlalchemy as sa
 
 
 # revision identifiers, used by Alembic.
-revision = '3818d8ca13aa'
+revision = '00cbdad0f7fb'
 down_revision = None
 branch_labels = None
 depends_on = None
@@ -22,6 +22,7 @@ def upgrade():
     sa.Column('id', sa.Integer(), nullable=False),
     sa.Column('username', sa.String(length=80), nullable=False),
     sa.Column('email', sa.String(length=120), nullable=False),
+    sa.Column('password_hash', sa.String(length=256), nullable=False),
     sa.PrimaryKeyConstraint('id'),
     sa.UniqueConstraint('email'),
     sa.UniqueConstraint('username')
