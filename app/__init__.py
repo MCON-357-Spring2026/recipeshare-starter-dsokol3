@@ -154,7 +154,7 @@ _INDEX_HTML = """
 
 def create_app(test_config: dict | None = None) -> Flask:
     app = Flask(__name__)
-    CORS(app)
+    CORS(app, origins=["http://localhost:3000", "http://localhost:3001"], supports_credentials=True)
     app.config.from_object(Config)
 
     # Allow tests (or other callers) to override config before extensions bind
